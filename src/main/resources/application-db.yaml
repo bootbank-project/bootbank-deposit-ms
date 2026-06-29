@@ -1,19 +1,41 @@
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432/bootbank_loan_db?currentSchema=bootbank_loan_db
+#    username: ${DB_USERNAME:bootbank_loan}
+#    password: ${DB_PASSWORD:dev12345}
+#    driver-class-name: org.postgresql.Driver
+#  jpa:
+#    hibernate:
+#      ddl-auto: update
+#    show-sql: true
+#    properties:
+#      hibernate:
+#        format_sql: true
+#        dialect: org.hibernate.dialect.PostgreSQLDialect
+#        default_schema: bootbank_loan_db
+#
+#
+#  liquibase:
+#    enabled: false #this will change to true for using liqubase
+
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/bootbank_loan_db?currentSchema=bootbank_loan_db
-    username: ${DB_USERNAME:bootbank_loan}
+    url: jdbc:postgresql://localhost:5433/bootbank_deposit_db?currentSchema=bootbank_deposit_db
+    username: ${DB_USERNAME:bootbank_deposit}
     password: ${DB_PASSWORD:dev12345}
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: true
     properties:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        default_schema: bootbank_loan_db
-
+        default_schema: bootbank_deposit_db
 
   liquibase:
-    enabled: false #this will change to true for using liqubase
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    default-schema: bootbank_deposit_db
