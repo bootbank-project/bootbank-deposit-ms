@@ -1,8 +1,9 @@
 package com.bootbank.deposit.service;
 
 import com.bootbank.deposit.dto.DepositDto;
+import com.bootbank.deposit.dto.DepositResponseDto;
 import com.bootbank.deposit.entity.DepositEntity;
-import com.bootbank.deposit.exception.DepositNotFoundException;
+import com.bootbank.deposit.exception.RecordNotFoundException;
 import com.bootbank.deposit.mapper.DepositMap;
 import com.bootbank.deposit.repository.DepositRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,14 +19,19 @@ public class DepositServiceImpl implements DepositService{
 
 
     @Override
-    public List<DepositDto> getDepositsByCIF(String cif) {
+    public DepositResponseDto getDepositsByCif(String cif) {
 
         List<DepositEntity> deposits = depositRepository.findByCif(cif);
         if (deposits.isEmpty()) {
-            throw new DepositNotFoundException("No deposits for CIF: " + cif);
+            throw new RecordNotFoundException("No deposits for CIF: " + cif);
         }
-        return deposits.stream()
+        List<DepositDto> depositDtos = deposits.stream()
                 .map(depositMap::toMap)
                 .toList();
+
+        return DepositResponseDto.builder()
+                .deposits(depositDtos)
+                .count((long) depositDtos.size())
+                .build();
     }
 }

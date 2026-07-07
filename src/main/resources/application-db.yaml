@@ -12,9 +12,10 @@ spring:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        default_schema: public
+        default_schema: bootbank_deposit_schema
 
 
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
+    default_schema: bootbank_deposit_schema
