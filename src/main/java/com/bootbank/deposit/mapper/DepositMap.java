@@ -1,16 +1,14 @@
-package com.bootbank.template.mapper;
+package com.bootbank.deposit.mapper;
 
-import com.bootbank.template.dto.DepositResponseDto;
-import com.bootbank.template.entity.DepositEntity;
+import com.bootbank.deposit.dto.DepositDto;
+import com.bootbank.deposit.entity.DepositEntity;
 import org.springframework.stereotype.Component;
 
 @Component
-public class DepositMapper {
-
-    public DepositResponseDto toDto(DepositEntity entity) {
-        return DepositResponseDto.builder()
+public class DepositMap {
+    public DepositDto toMap(DepositEntity entity){
+        return DepositDto.builder()
                 .id(entity.getId())
-                .cif(entity.getCif())
                 .name(entity.getName())
                 .amount(entity.getAmount())
                 .rate(entity.getRate())

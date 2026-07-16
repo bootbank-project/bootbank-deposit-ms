@@ -1,14 +1,17 @@
 databaseChangeLog:
   - changeSet:
       id: 001-create-deposits-table
-      author: azar
+      author: nihad
+
       changes:
         - createTable:
             tableName: deposits
             columns:
+
               - column:
                   name: id
-                  type: BIGSERIAL
+                  type: BIGINT
+                  autoIncrement: true
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -27,13 +30,19 @@ databaseChangeLog:
 
               - column:
                   name: amount
-                  type: NUMERIC(19, 2)
+                  type: NUMERIC(15,2)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: earned
+                  type: NUMERIC(15,2)
                   constraints:
                     nullable: false
 
               - column:
                   name: rate
-                  type: NUMERIC(5, 2)
+                  type: NUMERIC(4,2)
                   constraints:
                     nullable: false
 
@@ -57,25 +66,19 @@ databaseChangeLog:
 
               - column:
                   name: status
-                  type: VARCHAR(30)
+                  type: VARCHAR(20)
                   constraints:
                     nullable: false
 
               - column:
                   name: type
-                  type: VARCHAR(30)
-                  constraints:
-                    nullable: false
-
-              - column:
-                  name: earned
-                  type: NUMERIC(19, 2)
+                  type: VARCHAR(20)
                   constraints:
                     nullable: false
 
               - column:
                   name: payment_method
-                  type: VARCHAR(30)
+                  type: VARCHAR(20)
                   constraints:
                     nullable: false
 
@@ -86,9 +89,13 @@ databaseChangeLog:
                   constraints:
                     nullable: false
 
-        - createIndex:
-            tableName: deposits
-            indexName: idx_deposits_cif
-            columns:
-              - column:
-                  name: cif
+              - createIndex:
+                  tableName: deposits
+                  indexName: idx_deposits_cif
+                  columns:
+                    - column:
+                        name: cif
+
+
+
+

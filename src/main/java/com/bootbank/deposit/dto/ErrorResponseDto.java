@@ -1,18 +1,20 @@
-package com.bootbank.template.exception;
+package com.bootbank.deposit.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Getter;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-@Getter
-@Builder
+@Data
 @AllArgsConstructor
-public class ErrorResponse {
-
+@NoArgsConstructor
+@Builder
+public class ErrorResponseDto {
     private LocalDateTime timestamp;
-    private int status;
+    private Integer status;
     private String error;
     private String message;
+
 }
