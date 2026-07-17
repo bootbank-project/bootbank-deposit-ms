@@ -1,4 +1,4 @@
-package com.bootbank.deposit.service;
+package com.bootbank.deposit.service.impl;
 
 import com.bootbank.deposit.dto.DepositDto;
 import com.bootbank.deposit.dto.DepositResponseDto;
@@ -6,6 +6,7 @@ import com.bootbank.deposit.entity.DepositEntity;
 import com.bootbank.deposit.exception.RecordNotFoundException;
 import com.bootbank.deposit.mapper.DepositMap;
 import com.bootbank.deposit.repository.DepositRepository;
+import com.bootbank.deposit.service.DepositService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +14,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class DepositServiceImpl implements DepositService{
+public class DepositServiceImpl implements DepositService {
     private final DepositRepository depositRepository;
     private final DepositMap depositMap;
 

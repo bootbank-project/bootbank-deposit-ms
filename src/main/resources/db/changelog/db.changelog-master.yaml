@@ -1,5 +1,4 @@
 databaseChangeLog:
-  - include:
-      file: 001-create-deposits-table.yaml
-      relativeToChangelogFile: true
+  - includeAll:
+      path: db/changelog/v-0.1
 

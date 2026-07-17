@@ -1,18 +1,14 @@
 package com.bootbank.deposit.controller;
 
-import com.bootbank.deposit.dto.DepositDto;
 import com.bootbank.deposit.dto.DepositResponseDto;
 import com.bootbank.deposit.service.DepositService;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -21,23 +17,13 @@ import java.util.List;
 public class DepositController {
     private final DepositService depositService;
 
-    @Operation(
-            summary = "Get deposits by customer cif",
-            description = "Returns all deposits for the given customer CIF."
-    )
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Deposits retrieved successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid CIF"),
-            @ApiResponse(responseCode = "404", description = "No deposits found")
-    })
+    @Operation(description = "Returns all deposits for the given customer CIF")
     @GetMapping
-    public DepositResponseDto getDepositsBycif(
+    public ResponseEntity<DepositResponseDto> getDepositsByCif(
             @RequestHeader("cif")
             @NotBlank(message = "CIF must not be blank")
             @Pattern(regexp = "^C\\d{6}$", message = "Invalid CIF format")
-            String cif)
-
-    {
-        return depositService.getDepositsByCif(cif);
+            String cif) {
+        return ResponseEntity.ok(depositService.getDepositsByCif(cif));
     }
 }

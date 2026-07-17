@@ -21,7 +21,8 @@ import java.time.LocalDateTime;
 public class DepositEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "deposit_seq")
+    @SequenceGenerator(name = "deposit_seq", sequenceName = "DEPOSIT_SEQ", allocationSize = 1)
     private long id;
 
     @Column(nullable = false,length = 20)
