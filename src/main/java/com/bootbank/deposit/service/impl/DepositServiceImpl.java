@@ -1,5 +1,6 @@
 package com.bootbank.deposit.service.impl;
 
+import com.bootbank.deposit.dto.CreateDepositRequestDto;
 import com.bootbank.deposit.dto.DepositDto;
 import com.bootbank.deposit.dto.DepositResponseDto;
 import com.bootbank.deposit.entity.DepositEntity;
@@ -34,5 +35,16 @@ public class DepositServiceImpl implements DepositService {
                 .deposits(depositDtos)
                 .count((long) depositDtos.size())
                 .build();
+    }
+
+    @Override
+    public DepositDto createDeposit(CreateDepositRequestDto requestDto) {
+        boolean customerExists = depositRepository.existsByCif(requestDto.getCif());
+        if (!customerExists) {
+            throw new RecordNotFoundException("CIF koduna əsasən müştəri tapılmadı: " + requestDto.getCif());
+        }
+        DepositEntity depositEntity = depositMap.toEntity(requestDto);
+        DepositEntity savedEntity = depositRepository.save(depositEntity);
+        return depositMap.toMap(savedEntity);
     }
 }

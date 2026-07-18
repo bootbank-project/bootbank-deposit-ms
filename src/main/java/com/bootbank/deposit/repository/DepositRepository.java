@@ -7,5 +7,6 @@ import java.util.List;
 
 public interface DepositRepository extends JpaRepository<DepositEntity,Long> {
     List<DepositEntity> findByCif(String cif);
+    boolean existsByCif(String cif);
 
 }

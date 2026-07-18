@@ -1,11 +1,17 @@
 package com.bootbank.deposit.controller;
 
+import com.bootbank.deposit.dto.CreateDepositRequestDto;
+import com.bootbank.deposit.dto.DepositDto;
 import com.bootbank.deposit.dto.DepositResponseDto;
 import com.bootbank.deposit.service.DepositService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -26,4 +32,19 @@ public class DepositController {
             String cif) {
         return ResponseEntity.ok(depositService.getDepositsByCif(cif));
     }
+
+
+    @Operation(description = "Yeni depozit açılması")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Yeni resurs uğurla yaradıldı."),
+            @ApiResponse(responseCode = "400", description = "Sorğuda validasiya xətası var."),
+            @ApiResponse(responseCode = "404", description = "CIF koduna əsasən müştəri tapılmadı."),
+            @ApiResponse(responseCode = "500", description = "Daxili server xətası.")
+    })
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public DepositDto createDeposit(@Valid @RequestBody CreateDepositRequestDto requestDto) {
+        return depositService.createDeposit(requestDto);
+    }
+
 }
