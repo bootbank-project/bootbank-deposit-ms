@@ -17,7 +17,7 @@ databaseChangeLog:
       author: Nihad
       changes:
         - createTable:
-            tableName: deposit
+            tableName: deposits
             columns:
               - column:
                   name: id
