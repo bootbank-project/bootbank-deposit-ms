@@ -1,19 +1,20 @@
 package com.bootbank.deposit.controller;
 
+import com.bootbank.deposit.dto.CreateDepositRequestDto;
 import com.bootbank.deposit.dto.DepositDto;
 import com.bootbank.deposit.dto.DepositResponseDto;
 import com.bootbank.deposit.service.DepositService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -38,4 +39,16 @@ public class DepositController {
     public ResponseEntity<DepositDto> getDepositById(@PathVariable Long id) {
         return ResponseEntity.ok(depositService.getDepositById(id));
     }
+    @Operation(description = "Yeni depozit açılması")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Yeni resurs uğurla yaradıldı."),
+            @ApiResponse(responseCode = "400", description = "Sorğuda validasiya xətası var."),
+            @ApiResponse(responseCode = "500", description = "Daxili server xətası.")
+    })
+    @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
+    public DepositDto createDeposit(@Valid @RequestBody CreateDepositRequestDto requestDto) {
+        return depositService.createDeposit(requestDto);
+    }
+
 }
