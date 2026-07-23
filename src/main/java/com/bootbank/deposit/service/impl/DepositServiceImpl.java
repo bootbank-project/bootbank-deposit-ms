@@ -11,7 +11,6 @@ import com.bootbank.deposit.service.DepositService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import com.bootbank.deposit.client.CustomerServiceClient;
 import com.bootbank.deposit.dto.DepositDashboardAggregateDto;
 import com.bootbank.deposit.dto.DepositDashboardSummaryDto;
 import com.bootbank.deposit.enums.Currency;
@@ -58,7 +57,6 @@ public class DepositServiceImpl implements DepositService {
         DepositEntity savedEntity = depositRepository.save(depositEntity);
         return depositMap.toMap(savedEntity);
     }
-    private final CustomerServiceClient customerServiceClient;
     private static final Currency DEFAULT_CURRENCY = Currency.AZN;
 
     @Override
@@ -69,9 +67,9 @@ public class DepositServiceImpl implements DepositService {
                 && aggregate.getActiveCount() != null
                 && aggregate.getActiveCount() > 0;
 
-        if (!hasActiveDeposits && !customerServiceClient.customerExists(cif)) {
-            throw new RecordNotFoundException("CIF koduna sahib müştəri sistemdə mövcud deyil: " + cif);
-        }
+         if (!hasActiveDeposits && depositRepository.findByCif(cif).isEmpty()) {
+            throw new RecordNotFoundException("No deposit records found for CIF: " + cif);
+        } 
 
         if (!hasActiveDeposits) {
             return DepositDashboardSummaryDto.builder()
