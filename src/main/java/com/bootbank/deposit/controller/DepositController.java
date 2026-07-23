@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import com.bootbank.deposit.dto.DepositDashboardSummaryDto;
 
 @RestController
 @RequiredArgsConstructor
@@ -32,6 +33,17 @@ public class DepositController {
             @Pattern(regexp = "^C\\d{6}$", message = "Invalid CIF format")
             String cif) {
         return ResponseEntity.ok(depositService.getDepositsByCif(cif));
+    }
+
+    @Operation(description = "Returns aggregated dashboard summary (total amount, "
+            + "active count, average rate, total earned) for the customer's active deposits")
+    @GetMapping("/dashboard/summary")
+    public ResponseEntity<DepositDashboardSummaryDto> getDashboardSummary(
+            @RequestParam("cif")
+            @NotBlank(message = "CIF boş olmamalıdır.")
+            @Pattern(regexp = "^C\\d{6}$", message = "CIF formatı uyğun deyil.")
+            String cif) {
+        return ResponseEntity.ok(depositService.getDashboardSummary(cif));
     }
 
     @Operation(description = "Returns deposit details by deposit ID")

@@ -11,6 +11,11 @@ import com.bootbank.deposit.service.DepositService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.bootbank.deposit.dto.DepositDashboardAggregateDto;
+import com.bootbank.deposit.dto.DepositDashboardSummaryDto;
+import com.bootbank.deposit.enums.Currency;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 @Service
 @RequiredArgsConstructor
@@ -52,5 +57,47 @@ public class DepositServiceImpl implements DepositService {
         DepositEntity savedEntity = depositRepository.save(depositEntity);
         return depositMap.toMap(savedEntity);
     }
+    private static final Currency DEFAULT_CURRENCY = Currency.AZN;
 
+    @Override
+    public DepositDashboardSummaryDto getDashboardSummary(String cif) {
+        DepositDashboardAggregateDto  aggregate = depositRepository.aggregateActiveByCif(cif);
+
+        boolean hasActiveDeposits = aggregate != null
+                && aggregate.getActiveCount() != null
+                && aggregate.getActiveCount() > 0;
+
+         if (!hasActiveDeposits && depositRepository.findByCif(cif).isEmpty()) {
+            throw new RecordNotFoundException("No deposit records found for CIF: " + cif);
+        } 
+
+        if (!hasActiveDeposits) {
+            return DepositDashboardSummaryDto.builder()
+                    .totalAmount(zero())
+                    .activeCount(0)
+                    .averageRate(zero())
+                    .totalEarned(zero())
+                    .currency(DEFAULT_CURRENCY)
+                    .build();
+        }
+
+        List<Currency> currencySample = depositRepository.findActiveCurrencySample(cif);
+        Currency currency = currencySample.isEmpty() ? DEFAULT_CURRENCY : currencySample.get(0);
+
+        return DepositDashboardSummaryDto.builder()
+                .totalAmount(scale(aggregate.getTotalAmount()))
+                .activeCount(aggregate.getActiveCount().intValue())
+                .averageRate(scale(aggregate.getAverageRate()))
+                .totalEarned(scale(aggregate.getTotalEarned()))
+                .currency(currency)
+                .build();
+    }
+
+    private BigDecimal zero() {
+        return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal scale(BigDecimal value) {
+        return (value == null ? BigDecimal.ZERO : value).setScale(2, RoundingMode.HALF_UP);
+    }
 }
