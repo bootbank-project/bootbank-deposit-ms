@@ -8,5 +8,6 @@ spring:
 server:
   servlet:
     context-path: /bootbank-deposit-ms
+  port: 8086
 
 
